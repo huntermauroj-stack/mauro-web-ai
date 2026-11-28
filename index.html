@@ -326,6 +326,28 @@ section{position:relative}
 .statement p .w.on{color:var(--fg)}
 .statement p em{color:inherit}
 
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,96px);align-items:start}
+.about > *{min-width:0}
+.about > div:first-child{position:sticky;top:120px}
+@media (max-width:900px){.about > div:first-child{position:static}}
+.about h2{font-size:clamp(40px,5.2vw,74px);margin:22px 0 30px}
+.about-sign{display:flex;align-items:center;gap:14px;margin-top:8px;padding-top:26px;border-top:1px solid var(--line)}
+.about-sign svg{width:48px;height:48px;flex:none}
+.about-sign b{display:block;font:500 18px var(--display);letter-spacing:-.01em}
+.about-sign span{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.about-body p{font-size:clamp(17px,1.35vw,19.5px);line-height:1.65;color:var(--muted);margin-bottom:20px;max-width:62ch}
+.about-body p.lede{font:400 clamp(22px,2.1vw,29px)/1.35 var(--display);letter-spacing:-.015em;color:var(--fg);margin-bottom:26px}
+.about-body p b{color:var(--fg);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:34px}
+.fact{border:1px solid var(--line);border-radius:20px;padding:20px 20px 22px;background:linear-gradient(160deg,rgba(22,35,74,.45),rgba(8,12,30,.35));display:grid;gap:8px;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.fact:hover{border-color:var(--line2);transform:translateY(-3px)}
+.fact svg{width:22px;height:22px;color:var(--amber)}
+.fact b{font:500 17px var(--display);letter-spacing:-.01em}
+.fact span{font-size:14px;color:var(--muted);line-height:1.5}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
+
 /* services */
 .services{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .card{position:relative;border:1px solid var(--line);border-radius:28px;padding:34px;background:linear-gradient(160deg,rgba(22,35,74,.55),rgba(8,12,30,.55));overflow:hidden;transition:border-color .4s,transform .5s cubic-bezier(.2,.8,.2,1);min-height:320px;display:flex;flex-direction:column}
@@ -418,6 +440,13 @@ section{position:relative}
 .plan.featured li svg{color:var(--amber)}
 .plan .badge{position:absolute;top:-13px;left:32px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--amber);color:var(--ink);padding:6px 12px;border-radius:99px}
 .plan.own{background:rgba(255,255,255,.015)}
+.choice{display:grid;grid-template-columns:2fr auto 1fr;gap:16px;align-items:center;margin-bottom:34px}
+.choice .opt{display:grid;gap:4px;padding:16px 22px;border-radius:18px;border:1px dashed var(--line2)}
+.choice .k{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.choice b{font:500 20px var(--display);letter-spacing:-.01em}
+.choice .v{font-size:14px;color:var(--muted)}
+.choice .or{font:italic 400 26px var(--serif);color:var(--dim)}
+@media (max-width:980px){.choice{grid-template-columns:1fr;max-width:560px;margin:0 auto 30px;text-align:center}}
 .plans-note{margin-top:22px;color:var(--dim);font-size:14px;text-align:center}
 @media (max-width:980px){.plans{grid-template-columns:1fr;max-width:560px;margin:0 auto}.plan .pitch{min-height:0}}
 
@@ -521,6 +550,7 @@ footer a:hover{color:var(--fg)}
       <span class="wm"><b>Mauro</b><span>WEB AND AI</span></span>
     </a>
     <div class="navlinks">
+      <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#ai">AI</a>
       <a href="#process">Process</a>
@@ -569,6 +599,27 @@ footer a:hover{color:var(--fg)}
   <div class="wrap">
     <span class="eyebrow rv">The idea</span>
     <p id="statement" style="margin-top:34px">Your work is excellent. Your website should be too. We design every site from scratch, wire it with AI that never misses a lead, and show you the finished preview before you spend a dollar.</p>
+  </div>
+</section>
+
+<section class="sec" id="about" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow rv">About</span>
+      <h2 class="rv d1">A local studio<br>for <em class="grad">local pros.</em></h2>
+      <div class="about-sign rv d2"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2D4BFF"/><path d="M27 71V33L50 57L73 33V71" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="29" r="6.5" fill="#FFB224"/></svg><div><b>Mauro Web &amp; AI</b><span>Charlotte, NC</span></div></div>
+    </div>
+    <div class="about-body">
+      <p class="lede rv">Mauro Web &amp; AI is a Charlotte-based studio that builds custom websites for local trades businesses, including plumbers, roofers, painters and contractors.</p>
+      <p class="rv d1">Every site is designed from scratch, not a template. <b>You choose how it works:</b> buy your site outright for a one-time price and it's yours to keep, or go monthly and we handle everything, including hosting, your domain, updates and repairs, with no big upfront cost.</p>
+      <p class="rv d2">Our monthly plans can also help your business show up when customers ask ChatGPT, Google AI and other AI search tools for a local pro. You get a free preview of your new site before you pay anything, and you'll always deal with a local person, not a call center.</p>
+      <div class="facts">
+        <div class="fact rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><b>Built for the trades</b><span>Plumbers, roofers, painters, contractors and more.</span></div>
+        <div class="fact rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><b>Designed from scratch</b><span>A one-of-a-kind site, never a template.</span></div>
+        <div class="fact rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><b>Own it or go monthly</b><span>Buy it once, or let us run it with no big upfront cost.</span></div>
+        <div class="fact rv d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Free preview first</b><span>See your new site before you pay anything.</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -656,14 +707,19 @@ footer a:hover{color:var(--fg)}
 <section class="sec" id="pricing" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow rv">Pricing</span><h2 class="rv d1">Simple plans.<br><em>No surprises.</em></h2></div>
-      <p class="rv d2">Let us run everything for you every month, or buy your site outright and make it your own. Every option starts with a free preview.</p>
+      <div><span class="eyebrow rv">Pricing</span><h2 class="rv d1">Two ways to<br>get your <em>site.</em></h2></div>
+      <p class="rv d2"><b style="color:var(--fg);font-weight:500">Go monthly</b> and we host and handle everything with no big upfront cost, or <b style="color:var(--fg);font-weight:500">buy it outright</b> for one price and own it. Either way, you see a free preview first.</p>
+    </div>
+    <div class="choice rv" aria-hidden="true">
+      <div class="opt"><span class="k">Option 1</span><b>Go monthly</b><span class="v">No big upfront cost · from $150/mo</span></div>
+      <span class="or">or</span>
+      <div class="opt"><span class="k">Option 2</span><b>Buy it &amp; own it</b><span class="v">One-time $1,800 · yours to keep</span></div>
     </div>
     <div class="plans">
       <article class="plan rv">
         <span class="pname">Care</span>
         <div class="price"><b>$150</b><span>/ month</span></div>
-        <p class="pitch">We run your website so you never have to think about it.</p>
+        <p class="pitch">No big upfront cost. We host and run your site so you never have to think about it.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Your custom website, built and run by us</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Domain and hosting managed for you</span></li>
@@ -688,9 +744,9 @@ footer a:hover{color:var(--fg)}
         <a href="#contact" class="btn btn-primary"><span class="dot"></span>Get Care Plus</a>
       </article>
       <article class="plan own rv d2">
-        <span class="pname">Own It</span>
+        <span class="pname">Own It · Buy outright</span>
         <div class="price"><b>$1,800</b><span>one time</span></div>
-        <p class="pitch">Love the site and want full control? Buy it outright.</p>
+        <p class="pitch">Pay once and the site is yours to keep. No monthly bill.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Your custom website, designed from scratch</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Paid once, up front. It's yours to keep</span></li>
@@ -809,7 +865,7 @@ footer a:hover{color:var(--fg)}
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2D4BFF"/><path d="M27 71V33L50 57L73 33V71" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="29" r="6.5" fill="#FFB224"/></svg>
       <span class="wm"><b>Mauro</b><span>WEB AND AI</span></span>
     </a>
-    <div class="flinks"><a href="#services">Services</a><a href="#ai">AI</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+    <div class="flinks"><a href="#about">About</a><a href="#services">Services</a><a href="#ai">AI</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
     <div>© <span id="yr">2026</span> Mauro Web &amp; AI · Charlotte, NC · <a href="tel:+17049992668">(704) 999-2668</a></div>
   </div>
   <div class="bigword" aria-hidden="true">MAURO</div>
