@@ -898,7 +898,7 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
 // chat animation
 const chat=document.getElementById('chat');
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();[...chat.children].forEach((b,i)=>setTimeout(()=>b.classList.add('in'),300+i*900))}},{threshold:.4}).observe(chat);
-// lead form -> FormSubmit (emails hunter@maurowebai.com)
+// lead form -> FormSubmit (emails hunter@maurowebai.com) + backup copy to n8n data table "Website Leads"
 const lf=document.getElementById('leadForm');
 lf.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -909,6 +909,7 @@ lf.addEventListener('submit',async e=>{
   const d=Object.fromEntries(new FormData(lf));
   if(d._honey)return;
   btn.disabled=true;btn.lastChild.textContent='Sending...';
+  const backup=fetch('https://huntermauro.app.n8n.cloud/webhook/maurowebai-lead',{method:'POST',body:new URLSearchParams(d),keepalive:true}).then(r=>r.ok).catch(()=>false);
   try{
     const r=await fetch('https://formsubmit.co/ajax/hunter@maurowebai.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
       _subject:'New free preview request: '+d.business,_template:'table',_replyto:d.email,
@@ -917,6 +918,7 @@ lf.addEventListener('submit',async e=>{
     if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'send failed');
     document.getElementById('formFields').hidden=true;document.getElementById('formDone').hidden=false;
   }catch(err){
+    if(await backup){document.getElementById('formFields').hidden=true;document.getElementById('formDone').hidden=false;return}
     st.className='form-status err';st.textContent="Couldn't send right now. Please call (704) 999-2668 or email hunter@maurowebai.com.";
     btn.disabled=false;btn.lastChild.textContent='Send my request';
   }
