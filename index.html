@@ -222,7 +222,8 @@
 }
 </script>
 <meta name="theme-color" content="#050816">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232D4BFF'/%3E%3Cpath d='M27 71V33L50 57L73 33V71' fill='none' stroke='%23fff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='29' r='6.5' fill='%23FFB224'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
@@ -237,8 +238,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img,svg,canvas{display:block}
 ::selection{background:var(--cobalt);color:#fff}
@@ -523,7 +524,7 @@ details p{color:var(--muted);padding:0 50px 28px 0;max-width:640px}
 
 footer{border-top:1px solid var(--line);padding:46px 0 40px;color:var(--dim);font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-footer .flinks{display:flex;gap:26px}
+footer .flinks{display:flex;flex-wrap:wrap;gap:12px 26px}
 footer a:hover{color:var(--fg)}
 .bigword{font:600 clamp(70px,19vw,290px)/.8 var(--display);letter-spacing:-.06em;text-align:center;background:linear-gradient(180deg,rgba(169,180,214,.16),rgba(169,180,214,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;padding-top:30px;overflow:hidden;white-space:nowrap}
 
@@ -930,7 +931,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DPR=Math.min(devicePixelRatio||1,2);
+const DPR=Math.min(devicePixelRatio||1,innerWidth<900?1.5:2);
 const COBALT=0x2D4BFF, AMBER=0xFFB224;
 
 function makeRenderer(canvas){
