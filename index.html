@@ -237,7 +237,35 @@ details p{color:var(--muted);padding:0 50px 28px 0;max-width:640px}
 /* cta */
 .cta{padding:clamp(60px,8vw,100px) 0 clamp(100px,12vw,160px)}
 .cta-box{position:relative;border-radius:40px;overflow:hidden;padding:clamp(48px,8vw,110px) clamp(24px,6vw,90px);border:1px solid rgba(92,116,255,.4);background:radial-gradient(80% 120% at 100% 0%,rgba(45,75,255,.55),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(255,178,36,.16),transparent 60%),#070C22;isolation:isolate}
-#cta3d{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:min(52%,560px);aspect-ratio:1;z-index:-1}
+#cta3d{position:absolute;right:-6%;top:-12%;width:min(44%,460px);aspect-ratio:1;z-index:-1}
+.cta-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.cta-grid > *{min-width:0}
+.cta-grid h2{font-size:clamp(40px,5vw,74px)}
+.lead-form{display:grid;gap:14px;padding:clamp(22px,3vw,34px);border-radius:28px;border:1px solid var(--line2);background:rgba(7,12,34,.62);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.lead-form h3{font-size:24px}
+.lead-form .sub{color:var(--muted);font-size:14.5px;margin-top:-6px}
+.lead-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lead-form label{display:grid;gap:7px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lead-form label i{font-style:normal;color:var(--dim);text-transform:none;letter-spacing:0}
+.lead-form input,.lead-form select,.lead-form textarea{font:400 15px var(--body);color:var(--fg);background:rgba(238,241,250,.04);border:1px solid var(--line2);border-radius:14px;padding:13px 14px;width:100%;transition:border-color .2s,background .2s}
+.lead-form textarea{resize:vertical;min-height:84px}
+.lead-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A9B4D6' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.lead-form select option{background:#0A1028;color:var(--fg)}
+.lead-form input::placeholder,.lead-form textarea::placeholder{color:var(--dim)}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:none;border-color:var(--cobalt2);background:rgba(92,116,255,.08)}
+.lead-form .btn{justify-content:center;width:100%;border:0;cursor:pointer;margin-top:4px}
+.lead-form .btn[disabled]{opacity:.6;cursor:wait}
+.lead-form .fine{font-size:12.5px;color:var(--dim);text-align:center}
+.lead-form [hidden]{display:none!important}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{font-size:14px;text-align:center;min-height:1.2em}
+.form-status.err{color:#FFB4A8}
+.form-done{display:grid;gap:12px;place-items:center;text-align:center;padding:30px 10px}
+.form-done .ok{width:58px;height:58px;border-radius:50%;background:var(--cobalt);display:grid;place-items:center;box-shadow:0 0 40px rgba(45,75,255,.6)}
+.form-done .ok svg{width:26px;height:26px;color:#fff}
+.form-done p{color:var(--muted);margin:0;font-size:15px}
+@media (max-width:900px){.cta-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.lead-form .row{grid-template-columns:1fr}}
 .cta h2{font-size:clamp(42px,6.6vw,96px);max-width:760px}
 .cta p{color:var(--muted);font-size:18px;max-width:480px;margin:26px 0 38px}
 .contact-row{display:flex;flex-wrap:wrap;gap:12px}
@@ -246,7 +274,7 @@ details p{color:var(--muted);padding:0 50px 28px 0;max-width:640px}
 .contact-meta span{font:500 11px var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
 .contact-meta a,.contact-meta b{font:500 19px var(--display);letter-spacing:-.01em}
 .contact-meta a:hover{color:#9DB0FF}
-@media (max-width:800px){#cta3d{opacity:.35;width:90%;right:-30%}}
+@media (max-width:800px){#cta3d{opacity:.35;width:80%;right:-30%;top:-6%}}
 
 footer{border-top:1px solid var(--line);padding:46px 0 40px;color:var(--dim);font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -509,9 +537,11 @@ footer a:hover{color:var(--fg)}
   <div class="wrap">
     <div class="cta-box rv">
       <canvas id="cta3d" aria-hidden="true"></canvas>
+      <div class="cta-grid">
+      <div>
       <span class="eyebrow">Now booking for 2027</span>
       <h2 style="margin-top:24px">Let's build something <em class="grad">worth calling.</em></h2>
-      <p>Tell us about your business and we'll send you a free custom preview of your new website. No pressure, no contract.</p>
+      <p>Fill out the form and we'll build a free custom preview of your new website. Prefer to talk? Call or email anytime. No pressure, no contract.</p>
       <div class="contact-row">
         <a href="tel:+17049992668" class="btn btn-primary"><span class="dot"></span>Call (704) 999-2668</a>
         <a href="mailto:hunter@maurowebai.com?subject=Free%20website%20preview" class="btn btn-ghost">Email us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -520,6 +550,38 @@ footer a:hover{color:var(--fg)}
         <div><span>Email</span><a href="mailto:hunter@maurowebai.com">hunter@maurowebai.com</a></div>
         <div><span>Phone</span><a href="tel:+17049992668">(704) 999-2668</a></div>
         <div><span>Based in</span><b>Charlotte, NC</b></div>
+      </div>
+      </div>
+      <form class="lead-form" id="leadForm" novalidate>
+        <div id="formFields" style="display:grid;gap:14px">
+          <h3>Request your free preview</h3>
+          <p class="sub">Takes about a minute. We'll get back to you quickly.</p>
+          <div class="row">
+            <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required placeholder="Jane Smith"></label>
+            <label for="f-business">Business name<input id="f-business" name="business" autocomplete="organization" required placeholder="Smith Plumbing"></label>
+          </div>
+          <div class="row">
+            <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(704) 555-0123"></label>
+            <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@business.com"></label>
+          </div>
+          <div class="row">
+            <label for="f-trade">Your trade<select id="f-trade" name="trade" required>
+              <option value="">Choose one</option><option>Plumbing</option><option>Roofing</option><option>Painting</option><option>Tree service</option><option>Power washing</option><option>HVAC</option><option>Electrical</option><option>Drywall</option><option>Landscaping</option><option>Home improvement</option><option>Other</option>
+            </select></label>
+            <label for="f-site">Current website <i>(if any)</i><input id="f-site" name="website" placeholder="yoursite.com"></label>
+          </div>
+          <label for="f-msg">Anything we should know? <i>(optional)</i><textarea id="f-msg" name="message" placeholder="Services you offer, areas you cover, plans you're interested in..."></textarea></label>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary" type="submit" id="f-submit"><span class="dot"></span>Send my request</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="fine">Free and no obligation. We never share your info.</p>
+        </div>
+        <div class="form-done" id="formDone" hidden>
+          <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg></div>
+          <h3>Request received</h3>
+          <p>Thanks! Hunter will be in touch soon to start your free preview.</p>
+        </div>
+      </form>
       </div>
     </div>
   </div>
@@ -563,6 +625,29 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
 // chat animation
 const chat=document.getElementById('chat');
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();[...chat.children].forEach((b,i)=>setTimeout(()=>b.classList.add('in'),300+i*900))}},{threshold:.4}).observe(chat);
+// lead form -> FormSubmit (emails hunter@maurowebai.com)
+const lf=document.getElementById('leadForm');
+lf.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const st=document.getElementById('formStatus'),btn=document.getElementById('f-submit');
+  st.className='form-status';st.textContent='';
+  const bad=[...lf.querySelectorAll('[required]')].find(el=>!el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value)));
+  if(bad){st.className='form-status err';st.textContent='Please fill in '+bad.closest('label').firstChild.textContent.trim().toLowerCase()+'.';bad.focus();return}
+  const d=Object.fromEntries(new FormData(lf));
+  if(d._honey)return;
+  btn.disabled=true;btn.lastChild.textContent='Sending...';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/hunter@maurowebai.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+      _subject:'New free preview request: '+d.business,_template:'table',_replyto:d.email,
+      Name:d.name,Business:d.business,Phone:d.phone,Email:d.email,Trade:d.trade,'Current website':d.website||'None',Message:d.message||'(none)'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'send failed');
+    document.getElementById('formFields').hidden=true;document.getElementById('formDone').hidden=false;
+  }catch(err){
+    st.className='form-status err';st.textContent="Couldn't send right now. Please call (704) 999-2668 or email hunter@maurowebai.com.";
+    btn.disabled=false;btn.lastChild.textContent='Send my request';
+  }
+});
 </script>
 
 <script type="importmap">
