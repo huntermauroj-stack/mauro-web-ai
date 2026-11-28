@@ -1,5 +1,5 @@
 run = "python3 -m http.server 8000 --bind 0.0.0.0"
-modules = ["python-3.11", "web"]
+modules = ["web"]
 
 [[ports]]
 localPort = 8000
@@ -8,3 +8,6 @@ externalPort = 80
 [deployment]
 deploymentTarget = "static"
 publicDir = "."
+
+[nix]
+channel = "stable-25_05"
