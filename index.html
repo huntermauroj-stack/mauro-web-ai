@@ -184,6 +184,27 @@ section{position:relative}
 @media (max-width:900px){.process{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}.step:nth-child(3){padding-left:0}.step{border-bottom:1px solid var(--line)}}
 @media (max-width:560px){.process{grid-template-columns:1fr}.step,.step + .step{padding-left:0;border-right:0}.step + .step::before{left:0}}
 
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{position:relative;border:1px solid var(--line);border-radius:28px;padding:36px 32px;background:linear-gradient(160deg,rgba(22,35,74,.45),rgba(8,12,30,.45));display:flex;flex-direction:column}
+.plan .pname{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.plan .price{display:flex;align-items:baseline;gap:8px;margin:22px 0 6px}
+.plan .price b{font:500 clamp(52px,5vw,68px)/1 var(--display);letter-spacing:-.04em}
+.plan .price span{color:var(--muted);font-size:15px}
+.plan .pitch{color:var(--muted);font-size:15.5px;min-height:3.2em}
+.plan ul{list-style:none;display:grid;gap:13px;margin:28px 0 34px;padding-top:26px;border-top:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:15px;color:var(--fg)}
+.plan li svg{width:17px;height:17px;margin-top:3px;color:var(--cobalt2)}
+.plan li.bonus{color:var(--muted)}
+.plan li.bonus em{font-size:1.05em;color:var(--fg)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.featured{background:linear-gradient(155deg,rgba(45,75,255,.34),rgba(45,75,255,.07) 65%);border-color:rgba(92,116,255,.55);box-shadow:0 40px 100px -40px rgba(45,75,255,.7)}
+.plan.featured li svg{color:var(--amber)}
+.plan .badge{position:absolute;top:-13px;left:32px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--amber);color:var(--ink);padding:6px 12px;border-radius:99px}
+.plan.own{background:rgba(255,255,255,.015)}
+.plans-note{margin-top:22px;color:var(--dim);font-size:14px;text-align:center}
+@media (max-width:980px){.plans{grid-template-columns:1fr;max-width:560px;margin:0 auto}.plan .pitch{min-height:0}}
+
 /* compare */
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .col{border-radius:28px;padding:38px;border:1px solid var(--line)}
@@ -259,6 +280,7 @@ footer a:hover{color:var(--fg)}
       <a href="#services">Services</a>
       <a href="#ai">AI</a>
       <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </div>
     <a href="#contact" class="btn btn-primary navcta"><span class="dot"></span>Get a free preview</a>
@@ -387,6 +409,57 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 
+<section class="sec" id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Pricing</span><h2 class="rv d1">Simple plans.<br><em>No surprises.</em></h2></div>
+      <p class="rv d2">Let us run everything for you every month, or buy your site outright and make it your own. Every option starts with a free preview.</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <span class="pname">Care</span>
+        <div class="price"><b>$150</b><span>/ month</span></div>
+        <p class="pitch">We run your website so you never have to think about it.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Your custom website, built and run by us</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Domain and hosting managed for you</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Repairs and fixes whenever something goes wrong</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Ongoing maintenance and updates</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Text or call us for edits</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Start with Care</a>
+      </article>
+      <article class="plan featured rv d1">
+        <span class="badge">Best value</span>
+        <span class="pname">Care Plus</span>
+        <div class="price"><b>$250</b><span>/ month</span></div>
+        <p class="pitch">Everything in Care, plus a clear picture of how AI search sees your business.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Everything in Care</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span><b>AI visibility:</b> see where you stand in AI search tools like ChatGPT and Google's AI answers</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Google Business Profile kept accurate and up to date</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Recommendations to help AI and Google recommend you</span></li>
+          <li class="bonus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><span><em>Bonus:</em> extra cybersecurity protection</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary"><span class="dot"></span>Get Care Plus</a>
+      </article>
+      <article class="plan own rv d2">
+        <span class="pname">Own It</span>
+        <div class="price"><b>$1,800</b><span>one time</span></div>
+        <p class="pitch">Love the site and want full control? Buy it outright.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Your custom website, designed from scratch</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Paid once, up front. It's yours to keep</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Customize and change it however you like</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Full handoff of your site files</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Buy your site</a>
+      </article>
+    </div>
+    <p class="plans-note rv">Not sure which fits? Call (704) 999-2668 and we'll help you pick.</p>
+  </div>
+</section>
+
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
@@ -426,6 +499,7 @@ footer a:hover{color:var(--fg)}
       <details><summary>How long does it take to launch?<span class="pm"></span></summary><p>Most sites go live within one to two weeks after you approve the preview, depending on how quickly we can gather your photos, service list and domain details.</p></details>
       <details><summary>I already have a website. Can you help?<span class="pm"></span></summary><p>Absolutely. We can redesign it from the ground up, move it to faster hosting, or add AI tools on top of what you already have.</p></details>
       <details><summary>What does the AI actually do?<span class="pm"></span></summary><p>It answers common questions about your services, hours and service area, collects the customer's details, and books or forwards the job to you. You stay in control of what it says.</p></details>
+      <details><summary>What's the difference between Care and Own It?<span class="pm"></span></summary><p>With Care or Care Plus, we build your site and run it for you every month: hosting, domain, repairs and updates. With Own It, you pay $1,800 once and the site is yours to manage and change however you want.</p></details>
       <details><summary>Do I need to be good with tech?<span class="pm"></span></summary><p>Not at all. We handle hosting, updates and edits. If you need a change, call or text and we take care of it.</p></details>
     </div>
   </div>
@@ -457,7 +531,7 @@ footer a:hover{color:var(--fg)}
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2D4BFF"/><path d="M27 71V33L50 57L73 33V71" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="29" r="6.5" fill="#FFB224"/></svg>
       <span class="wm"><b>Mauro</b><span>WEB AND AI</span></span>
     </a>
-    <div class="flinks"><a href="#services">Services</a><a href="#ai">AI</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+    <div class="flinks"><a href="#services">Services</a><a href="#ai">AI</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
     <div>© <span id="yr">2026</span> Mauro Web &amp; AI · Charlotte, NC</div>
   </div>
   <div class="bigword" aria-hidden="true">MAURO</div>
