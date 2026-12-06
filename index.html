@@ -653,8 +653,8 @@ nav.away{transform:translateY(-100%)}
   </div>
   <div class="caps" aria-live="polite">
     <div class="wrap">
-      <p class="cap" data-a=".27" data-b=".56">Every missed call<br>goes to the <em class="grad">next name</em><br>on the list.</p>
-      <p class="cap" data-a=".62" data-b="1.2">We put you on<br>the map and keep<br>the <em class="grad">phone ringing.</em></p>
+      <p class="cap" data-a=".26" data-b=".6">Every missed call<br>goes to the <em class="grad">next name</em><br>on the list.</p>
+      <p class="cap" data-a=".6" data-b="1.2">We put you on<br>the map and keep<br>the <em class="grad">phone ringing.</em></p>
     </div>
   </div>
   <div class="hud" aria-hidden="true">
@@ -1345,9 +1345,9 @@ function buildM(mat,scale=1){
       p+=tr*vec3(cos(an)*.7,sin(an)*.7,(aRnd.z-.5)*2.6);
       vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
       float pulse=.75+.25*sin(uT*3.+aRnd.z*20.);
-      gl_PointSize=aRnd.y*(1.+pin*pulse*1.2)*uPx*(14./-mv.z);
+      gl_PointSize=aRnd.y*(1.+pin*pulse*1.2)*uPx*(40./-mv.z);
       float tw=.65+.35*sin(uT*1.4+aRnd.z*40.);
-      vA=mix(1.,tw,e)*uVis*mix(1.,uPin,pin)*(pin>.5?1.:.85);vC=aCol;}`,
+      vA=mix(1.,tw,e)*uVis*mix(1.,uPin,pin)*(pin>.5?1.:1.25);vC=aCol;}`,
     fragmentShader:`varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;float a=smoothstep(.5,.05,r);gl_FragColor=vec4(vC,a*vA);}`});
   const dust=new THREE.Points(cg,cmat);dust.frustumCulled=false;city.add(dust);
   // pulse rings under each lead
@@ -1382,7 +1382,7 @@ function buildM(mat,scale=1){
     cmat.uniforms.uP.value=ss(.06,.7,sp);cmat.uniforms.uVis.value=ss(.02,.1,sp);cmat.uniforms.uPin.value=pinV;cmat.uniforms.uT.value=t;
     city.rotation.x=-tilt*1.08;city.rotation.z=tilt*.25+t*.02*tilt*s;
     city.position.y=-tilt*.35;
-    pinRings.forEach(m=>{const k=((t*.5+m.userData.o)%1);m.scale.setScalar(.05+k*.35);m.material.opacity=pinV*(1-k)*.8});
+    pinRings.forEach(m=>{const k=((t*.5+m.userData.o)%1);m.scale.setScalar(.04+k*.2);m.material.opacity=pinV*(1-k)*.8});
     logo.rotation.x=Math.sin(t*.5)*.12*s+my*.5;
     logo.position.y=Math.sin(t*.9)*.08*s;
     spark.material.emissiveIntensity=1.4+Math.sin(t*2.4)*.5;
